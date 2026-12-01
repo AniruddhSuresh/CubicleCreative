@@ -96,26 +96,26 @@ function load(msg){return new Promise(res=>{
 /* ── EDIT THESE: weapon button names (rename freely, the game uses these everywhere) ── */
 const WP={dart:'Dart',scatter:'Scatter Dart',flame:'Flame Strike',xr:'X Remover',moab:'Moab',nuke:'nuke'};
 /* ── EDIT THESE: the five review buttons, from worst (1) to best (5) ── */
-const QUIT_TEXT='Placeholder QUIT';
+const QUIT_TEXT='Sorry that you want to quit. Please tell us why.';
 const REVIEWS=[
-  'Placeholder Review 1',
-  'Placeholder Review 2',
-  'Placeholder Review 3',
-  'Placeholder Review 4',
-  'Placeholder Review 5'
+  'I want to be euthanised and used for scientific research',
+  'My body can be made into fertilizer for the flora and fauna',
+  'I am a balloon sympathizer, and must be treated as such',
+  '49 20 6E 65 65 64 20 61 20 6C 6F 77 65 72 20 62 61 63 6B 20 6D 61 73 73 61 67 65',
+  'I had a GREAT time, and am only quitting because I had too much fun!'
 ];
 /* ── EDIT THESE: the ten loading screens, in order (stage 1 → stage 10) ── */
 const LOADING=[
   'Did you know the Geneva conventions only matter if someone is there to talk about it? Dont see, dont tell!',  // stage 1
   'Who even likes balloons? Not me, and definitely not you. Trust us.',  // stage 2
   'Please report any malfunctioning balloon filters immediately. Candidates who report screaming sounds are subject to termination. Enjoy the synths.',  // stage 3
-  'Placeholder stage 4',
-  'Placeholder stage 5',
-  'Placeholder stage 6',
-  'Placeholder stage 7',
-  'Placeholder stage 8',
-  'Placeholder stage 9',
-  'Placeholder stage 10'  // shown after the review screen
+  '8 million balloons. And counting.',
+  'The book series fell off after the first one, just nuke the formics and end it. The movie had a pretty cool final battle though',
+  'lol candidate 67 imagine being 69 that would be funny i think',
+  'I see balloons in my sleep. And I get so irrationally angry when I cant pop them. Its normal',
+  'Genocide Shmenocide',
+  'No, we are not some monster that kills former candidates. You are, and you do.',
+  'Hope you had fun.'  // shown after the review screen
 ];
 const quitScreen=async()=>{await choice(`<p>${QUIT_TEXT}</p>`,REVIEWS,true);await load(LOADING[9])};
 
