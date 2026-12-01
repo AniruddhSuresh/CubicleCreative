@@ -15,6 +15,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;back
 #ui.game{pointer-events:none;padding:0}
 .back{position:fixed;top:1rem;left:1.5rem;z-index:3;color:var(--dim);text-decoration:none;font-size:20px}
 .back:hover{color:var(--fg)}
+.mute{position:fixed;top:.8rem;right:1.2rem;z-index:3;font-size:18px;padding:.1rem .7rem;border-color:var(--dim);color:var(--dim);background:transparent}
+.mute:hover{background:var(--dim);color:var(--bg)}
 .box{max-width:780px;width:100%;border:2px solid var(--dim);background:rgba(6,14,9,.88);padding:2rem 2.2rem;line-height:1.3}
 .box p::before{content:"> ";color:var(--amb)}
 .box h1{font-weight:400;font-size:2.6rem;letter-spacing:.12em;margin-bottom:.4rem}
@@ -38,6 +40,7 @@ button:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
 </head>
 <body>
 <a class="back" href="../../index.html">Back</a>
+<button class="mute" id="mt">Music: on</button>
 <canvas id="cv"></canvas>
 <div id="ui"></div>
 <script>
@@ -48,6 +51,26 @@ let W,H,loop=null,wp='',AC,last=0;
 function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
 addEventListener('resize',size);size();
 function beep(f=440,d=.08){try{AC=AC||new AudioContext();const o=AC.createOscillator(),v=AC.createGain();o.type='square';o.frequency.value=f;v.gain.value=.03;o.connect(v);v.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+/* ───────── ambient music (synthesized, no files) ───────── */
+let mg=null,muted=false;
+function music(){
+  if(mg)return;try{AC=AC||new AudioContext();AC.resume();
+  mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);mg.gain.linearRampToValueAtTime(.35,AC.currentTime+8);
+  const bus=AC.createGain(),wet=AC.createGain(),cv_=AC.createConvolver(),len=AC.sampleRate*5,ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  cv_.buffer=ir;wet.gain.value=.8;bus.connect(mg);bus.connect(cv_);cv_.connect(wet);wet.connect(mg);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=240;lp.Q.value=4;lp.connect(bus);
+  const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.04;lg.gain.value=120;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  [[55,'sawtooth',.07],[55.35,'sawtooth',.07],[27.5,'sine',.2],[82.4,'triangle',.05]].forEach(([f,t,v])=>{
+    const o=AC.createOscillator(),gn=AC.createGain();o.type=t;o.frequency.value=f;gn.gain.value=v;o.connect(gn);gn.connect(lp);o.start()});
+  const pad=()=>{const f=[220,261.63,207.65,329.63,196,138.6][Math.random()*6|0],o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;
+    o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.06,t+3);v.gain.linearRampToValueAtTime(0,t+10);
+    o.connect(v);v.connect(bus);o.start(t);o.stop(t+10.5)};
+  pad();setInterval(pad,6500)}catch(e){mg=null}
+}
+addEventListener('pointerdown',music,{once:true});
+$('#mt').onclick=e=>{e.stopPropagation();music();muted=!muted;if(mg)mg.gain.setTargetAtTime(muted?0:.35,AC.currentTime,.3);$('#mt').textContent='Music: '+(muted?'off':'on')};
+
 function frame(t){const dt=Math.min((t-last)/1000,.033);last=t;if(loop)loop(dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function stop(){ui.style.visibility='';loop=null;cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointerleave=null;g.clearRect(0,0,W,H)}
