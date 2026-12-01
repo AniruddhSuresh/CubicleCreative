@@ -151,7 +151,7 @@ function balloons(L){return new Promise(res=>{
 /* ───────── GAME 2: map ───────── */
 async function maps(L){const n=L>1?3:1;for(let r=0;r<n;r++)await mapRound(L,r,n)}
 function mapRound(L,r,rounds){return new Promise(res=>{
-  hud(L>1?['Regular click','Bigger balloon popper',...(L>2&&r==2?['Wipeout']:[])]:['Click']);
+  hud(L>1?['X Remover','MOAB',...(L>2&&r==2?['NUKE']:[])]:['Click']);
   const m=Math.min(W,H),n=6+(Math.random()*3|0),ts=[],hills=[];
   for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.08,.4)*m;ts.push({x:Math.cos(a)*d,y:Math.sin(a)*d,on:1})}
   for(let i=0;i<4;i++)hills.push({x:rnd(-.5,.5)*m,y:rnd(-.4,.4)*m,b:rnd(.15,.3)*m,p:rnd(0,6),q:rnd(0,6)});
@@ -249,7 +249,7 @@ function drag(L){return new Promise(res=>{
     g.clearRect(0,0,W,H);
     if(gf){g.fillStyle='#101a14';g.fillRect(0,fy,W,H-fy);g.fillStyle='#2f6b42';g.fillRect(0,fy,W,2)}
     back();its.forEach(drawItem);front();
-    g.fillStyle='#ffb347';g.font='30px VT323';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('Placeholder COLLECTOR',lab[0],lab[1]);
+    g.fillStyle='#ffb347';g.font='30px VT323';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('{REDACTED} shipment',lab[0],lab[1]);
     const k=its.filter(o=>o!==dr&&inb(o)).length;
     info(burn?'BURNING...':`DRAG EVERYTHING INTO THE COLLECTOR   LEFT: ${n-k}`);
     ok=k==n?ok+dt:0;
@@ -260,14 +260,14 @@ function drag(L){return new Promise(res=>{
 
 /* ───────── flow ───────── */
 async function session(){
-  for(const q of ['Welcome to the Drone Balloon Popping Program! We’re so glad to have you!','Here are some basics','Placeholder 1','Placeholder 2','Placeholder 3'])await text(q);
+  for(const q of ['Welcome to the Drone Controller Program! Thank you for joining us, candidate 67','As you know, the new accords ban us from using AI to control drones. Thats where you come in!','Its easy work, just carry out whatever task you see on screen. You might even have fun!','All of our prior candidates had a GREAT time! People only quit because they had too much fun','Lets change the world'])await text(q);
   if(await choice('<p>Are you ready to start?</p>',['Yes','No']))return quitScreen();
   await text('Click the balloons');
   for(let L=1;L<=3;L++){
-    await balloons(L);await load('Placeholder stage '+(L*3-2));
-    await maps(L);await load('Placeholder stage '+(L*3-1));
-    await drag(L);await load('Placeholder stage '+(L*3));
-    if(L<3&&await choice('<p>Quit or keep going?</p>',['Keep going','Quit']))return quitScreen();
+    await balloons(L);await load('Did you know the Geneva conventions only matter if someone is there to talk about it? Dont see, dont tell!'+(L*3-2));
+    await maps(L);await load('Who even likes balloons? Not me, and definitely not you. Trust us.'+(L*3-1));
+    await drag(L);await load('Please report any malfunctioning balloon filters immediately. Candidates who report screaming sounds are subject to termination. Enjoy the synths.'+(L*3));
+    if(L<3&&await choice('<p>Are you having fun? Or do you want to quit like a crybaby balloon?</p>',['Keep going','Quit']))return quitScreen();
   }
   return quitScreen();
 }
