@@ -156,11 +156,11 @@ function mapRound(L,r,rounds){return new Promise(res=>{
   for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.08,.4)*m;ts.push({x:Math.cos(a)*d,y:Math.sin(a)*d,on:1})}
   for(let i=0;i<4;i++)hills.push({x:rnd(-.5,.5)*m,y:rnd(-.4,.4)*m,b:rnd(.15,.3)*m,p:rnd(0,6),q:rnd(0,6)});
   let ang=0,mx=-99,my=-99,rg=[],fl=-1,end=0;
-  const rad=()=>wp=='Bigger balloon popper'?110:45;
+  const rad=()=>wp=='MOAB'?110:45;
   const ring=(h,k)=>{g.beginPath();for(let a=0;a<=6.3;a+=.1){const rr=h.b*k/6*(1+.18*Math.sin(3*a+h.p)+.1*Math.sin(5*a+h.q)),x=h.x+Math.cos(a)*rr,y=h.y+Math.sin(a)*rr;a?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
   cv.onpointermove=e=>{mx=e.clientX;my=e.clientY};
   cv.onpointerdown=e=>{mx=e.clientX;my=e.clientY;if(fl>=0)return;
-    if(wp=='Wipeout'){ts.forEach(t=>t.on=0);fl=0;ui.style.visibility='hidden';beep(90,.9);beep(2200,2.5);return}
+    if(wp=='NUKE'){ts.forEach(t=>t.on=0);fl=0;ui.style.visibility='hidden';beep(90,.9);beep(2200,2.5);return}
     const c=Math.cos(ang),s=Math.sin(ang),R=rad();rg.push({x:mx,y:my,r:R,t:0});
     ts.forEach(t=>{if(t.on&&hyp(W/2+t.x*c-t.y*s-mx,H/2+t.x*s+t.y*c-my)<=R){t.on=0;beep(700,.05)}})};
   loop=dt=>{if(L>1)ang+=dt*.15;
